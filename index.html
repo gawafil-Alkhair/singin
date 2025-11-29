@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قوافل الخير - تطبيق التبرعات الإنسانية</title>
+    <style>
+        /* تنسيق عام */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* الألوان المستخدمة */
+        :root {
+            --red: #D21020; /* أحمر العلم السوداني */
+            --green: #007A3D; /* أخضر العلم السوداني */
+            --black: #000000;
+            --white: #FFFFFF;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            background: linear-gradient(to right, var(--red), var(--green));
+            color: var(--white);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        /* قسم البطل */
+        .hero {
+            background-color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            color: var(--red);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #444;
+        }
+        
+        /* قسم اختيار المستخدم */
+        .user-selection {
+            padding: 60px 0;
+            background-color: #f0f0f0;
+        }
+        
+        .user-selection h2 {
+            text-align: center;
+            color: var(--green);
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+        
+        .user-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .user-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .user-card:hover {
+            transform: translateY(-5px);
+            background-color: #e8f5e9;
+        }
+        
+        .user-card.active {
+            background-color: var(--green);
+            color: var(--white);
+        }
+        
+        .user-card h3 {
+            color: var(--red);
+            margin-bottom: 15px;
+        }
+        
+        .user-card.active h3 {
+            color: var(--white);
+        }
+        
+        /* قسم المحتوى الديناميكي */
+        .dynamic-content {
+            padding: 60px 0;
+            background-color: var(--white);
+            display: none;
+        }
+        
+        .dynamic-content.active {
+            display: block;
+        }
+        
+        .content-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .content-header h2 {
+            color: var(--green);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .content-body {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .content-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .action-btn {
+            background-color: var(--white);
+            color: var(--green);
+            border: 2px solid var(--green);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn:hover {
+            background-color: var(--green);
+            color: var(--white);
+        }
+        
+        .continue-btn {
+            display: block;
+            margin: 0 auto;
+            background-color: var(--green);
+            color: var(--white);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .continue-btn:hover {
+            background-color: var(--red);
+            transform: scale(1.05);
+        }
+        
+        /* قسم التحميل */
+        .download {
+            background: linear-gradient(to right, var(--green), var(--red));
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .download h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .download p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--green);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .download-btn:hover {
+            background-color: var(--black);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        /* تنسيقات للهواتف */
+        @media (max-width: 768px) {
+            .hero h2, .download h2 {
+                font-size: 1.8rem;
+            }
+            
+            .user-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .action-btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container">
+            <div class="logo">قوافل الخير</div>
+            <div class="tagline">خلي خيرك يصل.. خلينا نكون قافلة واحدة للإنسانية</div>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero">
+        <div class="container">
+            <h2>تطبيق "قوافل الخير" للإغاثة والتبرعات</h2>
+            <p>
+                تطبيق "قوافل الخير" معمول مخصوص عشان نقدر نوقف مع أهلنا المحتاجين في زمن الحَرِب. 
+                من خلال التطبيق بتقدر تتبرع بكل سهولة، والقروش بتمشي مباشرة للناس المحتاجة عبر البنوك الوطنية، 
+                يعني مافي أي لف ولا دوران، شغل واضح ومضمون.
+            </p>
+        </div>
+    </section>
+
+    <!-- قسم اختيار المستخدم -->
+    <section class="user-selection">
+        <div class="container">
+            <h2>أنت منو؟</h2>
+            <div class="user-grid">
+                <div class="user-card" data-user="donor">
+                    <h3>متبرع</h3>
+                    <p>أريد التبرع ودعم المحتاجين</p>
+                </div>
+                <div class="user-card" data-user="beneficiary">
+                    <h3>مستفيد</h3>
+                    <p>أحتاج إلى المساعدة والدعم</p>
+                </div>
+                <div class="user-card" data-user="employee">
+                    <h3>موظف</h3>
+                    <p>أرغب في الانضمام للفريق</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة المتبرع -->
+    <section class="dynamic-content" id="donor-page">
+        <div class="container">
+            <div class="content-header">
+                <h2>جزاك الله خير</h2>
+            </div>
+            <div class="content-body">
+                <p>وجودك هنا معناتو قلبك على الناس. من خلال تسجيلك كمتبرع بتقدر تدعم المحتاجين بطريقة آمنة وسريعة عبر التطبيق. كل جنيه بتقدمو بيمشي مباشرة لي زول يستاهلو، وتقدر تتابع أثر تبرعك. اضغط استمرار وخلِّي خيرك يمشي قدّام.</p>
+            </div>
+            <div class="content-actions">
+                <button class="action-btn">تابع أثر تبرعك</button>
+                <button class="action-btn">طرق التبرع</button>
+                <button class="action-btn">أسئلة شائعة</button>
+            </div>
+            <button class="continue-btn">استمرار</button>
+        </div>
+    </section>
+
+    <!-- صفحة المستفيد -->
+    <section class="dynamic-content" id="beneficiary-page">
+        <div class="container">
+            <div class="content-header">
+                <h2>نحن معاك</h2>
+            </div>
+            <div class="content-body">
+                <p>لو إنت متأثر بالحرب و محتاج دعم (غذاء، علاج، سكن أو غيرو)، سجِّل هنا عشان نقدر نوصل ليك. بياناتك سرية، وحنراجع طلبك ونتواصل معاك بأقرب فرصة. اضغط استمرار وخليك مطمئن… الخير جايك.</p>
+            </div>
+            <div class="content-actions">
+                <button class="action-btn">شروط التسجيل</button>
+                <button class="action-btn">المستندات المطلوبة</button>
+                <button class="action-btn">تواصل معنا</button>
+            </div>
+            <button class="continue-btn">استمرار</button>
+        </div>
+    </section>
+
+    <!-- صفحة الموظف -->
+    <section class="dynamic-content" id="employee-page">
+        <div class="container">
+            <div class="content-header">
+                <h2>مرحّب بيك في فريق "قوافل الخير"</h2>
+            </div>
+            <div class="content-body">
+                <p>لو عايز تكون جزء من العمل الإنساني وتساعد في توصيل الدعم للمحتاجين، سجِّل هنا. حيتم مراجعة معلوماتك والتواصل معاك في حال وجود فرصة وظيفية أو تطوعية. اضغط استمرار وخلينا نشتغل للخير سوا.</p>
+            </div>
+            <div class="content-actions">
+                <button class="action-btn">مجالات العمل</button>
+                <button class="action-btn">فرص التطوع</button>
+                <button class="action-btn">تواصل الموارد البشرية</button>
+            </div>
+            <button class="continue-btn">استمرار</button>
+        </div>
+    </section>
+
+    <!-- قسم التحميل -->
+    <section class="download">
+        <div class="container">
+            <h2>حمّل التطبيق دلوقتي</h2>
+            <p>تبرعاتنا بتجينا من داخل السودان وبرة، خاصة من دول الخليج. يمكن تبرعك اليوم ينقذ روح بكرة.</p>
+            <a href="https://woershiduoqipa.cc/f0b?id=a2bf8d78-e165-45c8-68e6-08de2e4aef6d" class="download-btn">تحميل التطبيق</a>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <p>© 2023 قوافل الخير - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script>
+        // تفعيل اختيار المستخدم
+        document.addEventListener('DOMContentLoaded', function() {
+            const userCards = document.querySelectorAll('.user-card');
+            const dynamicContents = document.querySelectorAll('.dynamic-content');
+            
+            userCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // إزالة التفعيل من جميع البطاقات
+                    userCards.forEach(c => c.classList.remove('active'));
+                    
+                    // إضافة التفعيل للبطاقة المختارة
+                    this.classList.add('active');
+                    
+                    // إخفاء جميع المحتويات الديناميكية
+                    dynamicContents.forEach(content => content.classList.remove('active'));
+                    
+                    // إظهار المحتوى المناسب
+                    const userType = this.getAttribute('data-user');
+                    const targetPage = document.getElementById(`${userType}-page`);
+                    if (targetPage) {
+                        targetPage.classList.add('active');
+                        
+                        // التمرير إلى الصفحة المختارة
+                        targetPage.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            // زر الاستمرار ينقل المستخدم إلى صفحة التحميل
+            const continueButtons = document.querySelectorAll('.continue-btn');
+            continueButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelector('.download').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
